@@ -48,7 +48,6 @@
 
     createThemeSwitcher: function () {
 
-      // Prevent duplicate widgets
       if (
         document.querySelector(
           ".palette-theme-switcher"
@@ -318,7 +317,6 @@
       );
 
 
-      // Close when clicking outside
       document.addEventListener(
         "click",
         (event) => {
@@ -340,7 +338,7 @@
 
 
       // ========================================
-      // INITIAL STATE
+      // INITIAL UI STATE
       // ========================================
 
       this.updateDarkToggle(
@@ -362,10 +360,18 @@
       );
 
 
-      localStorage.setItem(
-        "palette-color",
-        color
-      );
+      try {
+
+        localStorage.setItem(
+          "palette-color",
+          color
+        );
+
+      } catch (error) {
+
+        // Ignore storage errors
+
+      }
 
     },
 
@@ -429,10 +435,18 @@
         );
 
 
-      localStorage.setItem(
-        "palette-dark",
-        dark
-      );
+      try {
+
+        localStorage.setItem(
+          "palette-dark",
+          dark
+        );
+
+      } catch (error) {
+
+        // Ignore storage errors
+
+      }
 
     },
 
@@ -483,10 +497,21 @@
       // LOAD COLOR
       // ========================================
 
-      const color =
-        localStorage.getItem(
-          "palette-color"
-        );
+      let color = null;
+
+
+      try {
+
+        color =
+          localStorage.getItem(
+            "palette-color"
+          );
+
+      } catch (error) {
+
+        color = null;
+
+      }
 
 
       if (color) {
@@ -506,10 +531,21 @@
       // LOAD DARK MODE
       // ========================================
 
-      const dark =
-        localStorage.getItem(
-          "palette-dark"
-        );
+      let dark = null;
+
+
+      try {
+
+        dark =
+          localStorage.getItem(
+            "palette-dark"
+          );
+
+      } catch (error) {
+
+        dark = null;
+
+      }
 
 
       if (
@@ -535,7 +571,71 @@
 
 
   // ========================================
-  // AUTO INITIALIZE
+  // SAFE AUTO INITIALIZATION
+  // ========================================
+
+  function startPalette() {
+
+    try {
+
+      Palette.init();
+
+    } catch (error) {
+
+      const errorBox =
+        document.createElement("div");
+
+      errorBox.style.position =
+        "fixed";
+
+      errorBox.style.top =
+        "50px";
+
+      errorBox.style.left =
+        "10px";
+
+      errorBox.style.right =
+        "10px";
+
+      errorBox.style.zIndex =
+        "999999";
+
+      errorBox.style.background =
+        "#ff3333";
+
+      errorBox.style.color =
+        "#ffffff";
+
+      errorBox.style.padding =
+        "15px";
+
+      errorBox.style.fontFamily =
+        "monospace";
+
+      errorBox.style.fontSize =
+        "14px";
+
+      errorBox.style.borderRadius =
+        "8px";
+
+      errorBox.style.boxShadow =
+        "0 10px 30px rgba(0,0,0,.3)";
+
+      errorBox.innerHTML =
+        "<strong>PALETTE ERROR</strong><br><br>" +
+        String(error.message || error);
+
+      document.body.appendChild(
+        errorBox
+      );
+
+    }
+
+  }
+
+
+  // ========================================
+  // WAIT FOR PAGE
   // ========================================
 
   if (
@@ -544,16 +644,12 @@
 
     document.addEventListener(
       "DOMContentLoaded",
-      function () {
-
-        Palette.init();
-
-      }
+      startPalette
     );
 
   } else {
 
-    Palette.init();
+    startPalette();
 
   }
 
