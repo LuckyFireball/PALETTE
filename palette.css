@@ -1,58 +1,58 @@
 /* ========================================
    PALETTE UI LIBRARY
-   Theme Switcher
+   Theme + Color Switcher
 ======================================== */
 
 :root {
-
   --palette-color: #4070F4;
-
   --palette-background: #ffffff;
-
   --palette-text: #222222;
-
+  --palette-border: rgba(0, 0, 0, 0.08);
 }
 
 
 /* ========================================
-   PALETTE THEME SWITCHER
+   DARK MODE
 ======================================== */
 
-.palette-theme-switcher {
-
-  position: fixed;
-
-  right: 25px;
-
-  bottom: 25px;
-
-  z-index: 99999;
-
+html.palette-dark {
+  --palette-background: #242526;
+  --palette-text: #eeeeee;
+  --palette-border: rgba(255, 255, 255, 0.1);
 }
 
 
-/* BUTTON */
+/* ========================================
+   THEME SWITCHER
+======================================== */
+
+.palette-theme-switcher {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 99999;
+  font-family: Arial, sans-serif;
+}
+
+
+/* ========================================
+   MAIN BUTTON
+======================================== */
 
 .palette-theme-button {
-
   width: 52px;
-
   height: 52px;
 
   border: none;
-
   border-radius: 50%;
 
   background: var(--palette-color);
-
   color: white;
 
   cursor: pointer;
 
   display: flex;
-
   align-items: center;
-
   justify-content: center;
 
   font-size: 20px;
@@ -61,25 +61,26 @@
     0 8px 25px rgba(0, 0, 0, 0.2);
 
   transition:
-    transform 0.2s ease;
-
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .palette-theme-button:hover {
-
   transform: scale(1.08);
 
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
 
-/* PANEL */
+/* ========================================
+   PANEL
+======================================== */
 
 .palette-theme-panel {
-
   position: absolute;
 
   right: 0;
-
   bottom: 65px;
 
   width: 240px;
@@ -87,8 +88,9 @@
   padding: 18px;
 
   background: var(--palette-background);
-
   color: var(--palette-text);
+
+  border: 1px solid var(--palette-border);
 
   border-radius: 14px;
 
@@ -96,7 +98,6 @@
     0 15px 40px rgba(0, 0, 0, 0.2);
 
   opacity: 0;
-
   visibility: hidden;
 
   transform: translateY(10px);
@@ -105,371 +106,56 @@
     opacity 0.2s ease,
     transform 0.2s ease,
     visibility 0.2s ease;
-
 }
 
 
-/* OPEN */
+/* ========================================
+   OPEN PANEL
+======================================== */
 
 .palette-theme-switcher.active
 .palette-theme-panel {
-
   opacity: 1;
-
   visibility: visible;
-
   transform: translateY(0);
-
 }
 
 
-/* TITLE */
+/* ========================================
+   TITLE
+======================================== */
 
 .palette-theme-panel h3 {
-
   margin: 0 0 15px;
 
   font-family: Arial, sans-serif;
 
   font-size: 16px;
-
-}
-
-
-/* COLORS */
-
-.palette-colors {
-
-  display: flex;
-
-  justify-content: space-between;
-
-}
-
-
-/* COLOR BUTTON */
-
-.palette-color-button {
-
-  width: 35px;
-
-  height: 35px;
-
-  border: none;
-
-  border-radius: 50%;
-
-  cursor: pointer;
-
-  transition:
-    transform 0.2s ease;
-
-}
-
-.palette-color-button:hover {
-
-  transform: scale(1.15);
-
-}
-
-
-.palette-blue {
-
-  background: #4070F4;
-
-}
-
-
-.palette-orange {
-
-  background: #FF7F50;
-
-}
-
-
-.palette-purple {
-
-  background: #8E44AD;
-
-}
-
-
-.palette-green {
-
-  background: #2ECC71;
-
-}
-
-
-/* DARK MODE */
-
-.palette-dark {
-
-  --palette-background: #242526;
-
-  --palette-text: #eeeeee;
-
-}
-
-
-
-
-
-/* ========================================
-   PALETTE CDN WIDGET
-======================================== */
-
-#palette-widget {
-  position: fixed;
-
-  right: 25px;
-  bottom: 25px;
-
-  z-index: 2147483647;
-
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
+  font-weight: 700;
 }
 
 
 /* ========================================
-   PALETTE BUTTON
+   SECTIONS
 ======================================== */
 
-#palette-toggle {
-  width: 58px;
-  height: 58px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  border: none;
-
-  border-radius: 50%;
-
-  color: #ffffff;
-
-  background: var(--theme-color, #4070F4);
-
-  box-shadow:
-    0 8px 25px rgba(0, 0, 0, 0.2);
-
-  cursor: pointer;
-
-  font-size: 27px;
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-
-#palette-toggle:hover {
-  transform:
-    translateY(-4px)
-    scale(1.05);
-
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.25);
-}
-
-
-/* ========================================
-   PANEL
-======================================== */
-
-#palette-panel {
-  position: absolute;
-
-  right: 0;
-
-  bottom: 72px;
-
-  width: 290px;
-
-  padding: 18px;
-
-  border-radius: 18px;
-
-  background: #ffffff;
-
-  color: #333333;
-
-  border: 1px solid rgba(0, 0, 0, 0.08);
-
-  box-shadow:
-    0 15px 45px rgba(0, 0, 0, 0.2);
-
-  opacity: 0;
-
-  pointer-events: none;
-
-  transform:
-    translateY(10px)
-    scale(0.96);
-
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
-}
-
-
-#palette-panel.open {
-  opacity: 1;
-
-  pointer-events: auto;
-
-  transform:
-    translateY(0)
-    scale(1);
-}
-
-
-/* ========================================
-   DARK PANEL
-======================================== */
-
-body.dark #palette-panel {
-  background: #242526;
-
-  color: #eeeeee;
-
-  border-color:
-    rgba(255, 255, 255, 0.08);
-}
-
-
-/* ========================================
-   HEADER
-======================================== */
-
-#palette-header {
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
+.palette-section {
   margin-bottom: 18px;
 }
 
+.palette-section:last-child {
+  margin-bottom: 0;
+}
 
-#palette-header strong {
+.palette-section-title {
   display: block;
 
-  font-size: 21px;
-}
+  margin-bottom: 10px;
 
-
-#palette-header span {
-  display: block;
-
-  margin-top: 2px;
-
-  color: #777777;
-
-  font-size: 12px;
-}
-
-
-body.dark #palette-header span {
-  color: #aaaaaa;
-}
-
-
-#palette-close {
-  width: 32px;
-  height: 32px;
-
-  border: none;
-
-  border-radius: 50%;
-
-  color: #666666;
-
-  background: transparent;
-
-  cursor: pointer;
-
-  font-size: 23px;
-
-  line-height: 1;
-
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-
-#palette-close:hover {
-  color: #ffffff;
-
-  background: var(--theme-color, #4070F4);
-}
-
-
-/* ========================================
-   DARK / LIGHT BUTTON
-======================================== */
-
-#palette-mode {
-  width: 100%;
-
-  padding: 12px 14px;
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 12px;
-
-  border: 1px solid rgba(0, 0, 0, 0.08);
-
-  border-radius: 11px;
-
-  color: #333333;
-
-  background: #f6f6f6;
-
-  cursor: pointer;
-
-  font-size: 16px;
-
+  font-size: 13px;
   font-weight: 600;
 
-  text-align: left;
-
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-
-body.dark #palette-mode {
-  color: #eeeeee;
-
-  background: #303133;
-
-  border-color:
-    rgba(255, 255, 255, 0.08);
-}
-
-
-#palette-mode:hover {
-  background: var(--theme-color, #4070F4);
-
-  color: #ffffff;
-
-  transform: translateY(-2px);
-}
-
-
-#palette-mode-icon {
-  font-size: 19px;
+  opacity: 0.75;
 }
 
 
@@ -477,42 +163,24 @@ body.dark #palette-mode {
    COLORS
 ======================================== */
 
-#palette-colors {
-  margin-top: 20px;
-}
-
-
-#palette-colors p {
-  margin-bottom: 12px;
-
-  color: #666666;
-
-  font-size: 14px;
-
-  font-weight: 600;
-}
-
-
-body.dark #palette-colors p {
-  color: #aaaaaa;
-}
-
-
-#palette-color-buttons {
+.palette-colors {
   display: flex;
-
-  align-items: center;
-
-  gap: 12px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 
-.palette-color {
-  width: 39px;
-  height: 39px;
+/* ========================================
+   COLOR BUTTON
+======================================== */
 
-  border: 3px solid transparent;
+.palette-color-button {
+  width: 35px;
+  height: 35px;
 
+  padding: 0;
+
+  border: 2px solid transparent;
   border-radius: 50%;
 
   cursor: pointer;
@@ -522,69 +190,110 @@ body.dark #palette-colors p {
     border-color 0.2s ease;
 }
 
-
-.palette-color:hover {
-  transform: scale(1.12);
+.palette-color-button:hover {
+  transform: scale(1.15);
 }
 
+.palette-color-button.active {
+  border-color: var(--palette-text);
 
-.palette-color.selected {
-  border-color: #333333;
-
-  box-shadow:
-    0 0 0 2px #ffffff;
-}
-
-
-body.dark .palette-color.selected {
-  border-color: #ffffff;
-
-  box-shadow:
-    0 0 0 2px #242526;
+  transform: scale(1.1);
 }
 
 
 /* ========================================
-   PALETTE COLORS
+   DARK MODE BUTTON
 ======================================== */
 
-.palette-color.blue {
-  background: #4070F4;
+.palette-dark-mode-button {
+  width: 100%;
+
+  padding: 10px 12px;
+
+  border: 1px solid var(--palette-border);
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--palette-text);
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  font-size: 14px;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
+.palette-dark-mode-button:hover {
+  background: rgba(128, 128, 128, 0.12);
 
-.palette-color.orange {
-  background: #FF7F50;
-}
-
-
-.palette-color.purple {
-  background: #8E44AD;
-}
-
-
-.palette-color.green {
-  background: #2ECC71;
+  transform: translateY(-1px);
 }
 
 
 /* ========================================
-   MOBILE
+   TOGGLE
 ======================================== */
 
-@media (max-width: 500px) {
+.palette-toggle {
+  width: 42px;
+  height: 23px;
 
-  #palette-widget {
+  border-radius: 20px;
+
+  background: #aaa;
+
+  position: relative;
+
+  transition: background 0.2s ease;
+}
+
+.palette-toggle::after {
+  content: "";
+
+  position: absolute;
+
+  width: 17px;
+  height: 17px;
+
+  top: 3px;
+  left: 3px;
+
+  border-radius: 50%;
+
+  background: white;
+
+  transition:
+    transform 0.2s ease;
+}
+
+.palette-toggle.active {
+  background: var(--palette-color);
+}
+
+.palette-toggle.active::after {
+  transform: translateX(19px);
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+
+  .palette-theme-switcher {
     right: 15px;
-
     bottom: 15px;
   }
 
-
-  #palette-panel {
-    right: 0;
-
-    width: 270px;
+  .palette-theme-panel {
+    width: 220px;
   }
 
 }
