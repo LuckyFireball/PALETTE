@@ -210,3 +210,381 @@
   --palette-text: #eeeeee;
 
 }
+
+
+
+
+
+/* ========================================
+   PALETTE CDN WIDGET
+======================================== */
+
+#palette-widget {
+  position: fixed;
+
+  right: 25px;
+  bottom: 25px;
+
+  z-index: 2147483647;
+
+  font-family:
+    Inter,
+    Arial,
+    sans-serif;
+}
+
+
+/* ========================================
+   PALETTE BUTTON
+======================================== */
+
+#palette-toggle {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  border-radius: 50%;
+
+  color: #ffffff;
+
+  background: var(--theme-color, #4070F4);
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.2);
+
+  cursor: pointer;
+
+  font-size: 27px;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+#palette-toggle:hover {
+  transform:
+    translateY(-4px)
+    scale(1.05);
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ========================================
+   PANEL
+======================================== */
+
+#palette-panel {
+  position: absolute;
+
+  right: 0;
+
+  bottom: 72px;
+
+  width: 290px;
+
+  padding: 18px;
+
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  color: #333333;
+
+  border: 1px solid rgba(0, 0, 0, 0.08);
+
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.2);
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform:
+    translateY(10px)
+    scale(0.96);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+#palette-panel.open {
+  opacity: 1;
+
+  pointer-events: auto;
+
+  transform:
+    translateY(0)
+    scale(1);
+}
+
+
+/* ========================================
+   DARK PANEL
+======================================== */
+
+body.dark #palette-panel {
+  background: #242526;
+
+  color: #eeeeee;
+
+  border-color:
+    rgba(255, 255, 255, 0.08);
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+#palette-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+}
+
+
+#palette-header strong {
+  display: block;
+
+  font-size: 21px;
+}
+
+
+#palette-header span {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #777777;
+
+  font-size: 12px;
+}
+
+
+body.dark #palette-header span {
+  color: #aaaaaa;
+}
+
+
+#palette-close {
+  width: 32px;
+  height: 32px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  color: #666666;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  font-size: 23px;
+
+  line-height: 1;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+
+#palette-close:hover {
+  color: #ffffff;
+
+  background: var(--theme-color, #4070F4);
+}
+
+
+/* ========================================
+   DARK / LIGHT BUTTON
+======================================== */
+
+#palette-mode {
+  width: 100%;
+
+  padding: 12px 14px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  border: 1px solid rgba(0, 0, 0, 0.08);
+
+  border-radius: 11px;
+
+  color: #333333;
+
+  background: #f6f6f6;
+
+  cursor: pointer;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  text-align: left;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+body.dark #palette-mode {
+  color: #eeeeee;
+
+  background: #303133;
+
+  border-color:
+    rgba(255, 255, 255, 0.08);
+}
+
+
+#palette-mode:hover {
+  background: var(--theme-color, #4070F4);
+
+  color: #ffffff;
+
+  transform: translateY(-2px);
+}
+
+
+#palette-mode-icon {
+  font-size: 19px;
+}
+
+
+/* ========================================
+   COLORS
+======================================== */
+
+#palette-colors {
+  margin-top: 20px;
+}
+
+
+#palette-colors p {
+  margin-bottom: 12px;
+
+  color: #666666;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+
+body.dark #palette-colors p {
+  color: #aaaaaa;
+}
+
+
+#palette-color-buttons {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+
+.palette-color {
+  width: 39px;
+  height: 39px;
+
+  border: 3px solid transparent;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+
+.palette-color:hover {
+  transform: scale(1.12);
+}
+
+
+.palette-color.selected {
+  border-color: #333333;
+
+  box-shadow:
+    0 0 0 2px #ffffff;
+}
+
+
+body.dark .palette-color.selected {
+  border-color: #ffffff;
+
+  box-shadow:
+    0 0 0 2px #242526;
+}
+
+
+/* ========================================
+   PALETTE COLORS
+======================================== */
+
+.palette-color.blue {
+  background: #4070F4;
+}
+
+
+.palette-color.orange {
+  background: #FF7F50;
+}
+
+
+.palette-color.purple {
+  background: #8E44AD;
+}
+
+
+.palette-color.green {
+  background: #2ECC71;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 500px) {
+
+  #palette-widget {
+    right: 15px;
+
+    bottom: 15px;
+  }
+
+
+  #palette-panel {
+    right: 0;
+
+    width: 270px;
+  }
+
+}
